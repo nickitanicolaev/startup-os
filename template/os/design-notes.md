@@ -48,6 +48,10 @@ Everything here is read by a busy person or by a model with a limited window. Bo
 
 `/hello` needs a small, current picture. Reading every page each morning would be slow, so scripts and one subagent derive the state pages from the sources. An edit to a cache is lost at the next refresh, so the fix always goes into the source.
 
+## Updates never overwrite an edit
+
+An update that silently replaced your change would teach you never to update. One that silently kept it would leave the system half old. So it stops and lists the files, and you choose once: take the update, or own the file for good through `exclude`. Files named `local-` exist so that you rarely have to choose.
+
 ## Work on the system itself is batched
 
 Improving the system feels productive and brings in no customers. So changes to skills, hooks and rules wait for a batch, unless something is broken. The health check says when it is.

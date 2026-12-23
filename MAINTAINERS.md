@@ -18,7 +18,7 @@
 
 | Command | What it proves |
 |---|---|
-| `python3 -m unittest discover` | The manifest, the scanner and the scaffold work. It scaffolds a throwaway startup and runs every check inside it, the startup's own tests included. Takes about 45 seconds. |
+| `python3 -m unittest discover` | The manifest, the scanner and the scaffold work. It scaffolds a throwaway startup and runs every check inside it, the startup's own tests included. Takes about 2 minutes. It also plays a next release and updates a startup to it. |
 | `python3 scan_identifiers.py` | No email outside example.com, UUID, home path, leftover placeholder or binary file |
 
 CI runs both. Never weaken a check, skip a test or mark one as expected to fail.
@@ -36,11 +36,33 @@ The identifier scan knows no company names. When you port a change from a compan
 - **Add a copied skill:** read it in full, keep its licence file, and add a row to `template/os/vendored-skills.md`. A test fails without one. Don't add a skill whose licence forbids commercial use, or has none, without the founder's decision.
 - **Add a tracker backend:** implement the operations of `tracker.py` in `tracker_remote.py`, with its settings in `TRACKER_BLOCK` and a default status map. Skills and scripts call only `tracker.py`. A backend that works through a connector is a generator that yields `(tool, arguments)`. Its test replays samples from `tests/recorded/`, and no test touches the network.
 
+- **Add a scheduled task:** a page in `template/os/scheduled-tasks/`, with Step 0 "find the checkout or stop", and a row in its `README.md`. Time zone, tracker and merge rights come from the config.
+- **Change a seed or the config's format:** old workspaces keep their old file, so write a migration. See [`migrations/README.md`](migrations/README.md).
+- **Move, rename or delete an OS file:** change `os-manifest.json`. `os_sync.py` deletes the old path in each startup, unless it was edited there. Never ship a name that starts with `local-` or `local_`: those belong to the startups.
+
+## Release
+
+1. Set `version` in `os-manifest.json` and add the same heading to `CHANGELOG.md`, in words a founder understands. Patch: fixes. Minor: something new. Major: a migration.
+2. Merge the pull request when its checks are green.
+3. Tag the merge commit and push the tag:
+
+   ```bash
+   git fetch origin main
+   git tag -a v0.1.0 -m "v0.1.0" origin/main
+   git push origin v0.1.0
+   ```
+
+Startups install tags, never `main`. A pushed tag is never moved: fix a mistake in the next patch.
+
 ## Files
 
 | File | Purpose |
 |---|---|
 | `scaffold.py` | Writes `template/` into a new repository |
+| `os_sync.py` | Updates a startup's workspace to this release |
+| `migrations/` | Changes to what startups own, one file per release that needs one. Empty so far. |
+| `SCAFFOLD.md` | The prompt that sets up a new startup |
+| `.port-state.json` | How far the weekly port from the source workspace has come |
 | `scan_identifiers.py` | The identifier scan |
 | `os-manifest.json` | File classes, managed blocks, and `source_map`: which path group of the source workspace each part comes from |
 | `BUILD-STATUS.md` | What each build phase delivered, with its check results |

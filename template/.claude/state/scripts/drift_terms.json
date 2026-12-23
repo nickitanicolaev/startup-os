@@ -23,6 +23,7 @@
     ".claude/rules/*.md",
     "os/*.md",
     "os/craft/*.md",
+    "os/scheduled-tasks/*.md",
     "wiki/overviews/*.md"
   ],
   "retired": [

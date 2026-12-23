@@ -8,6 +8,7 @@ The operating contract of this workspace. It holds only the rules that apply eve
 - **Why the rules are what they are**: [`os/design-notes.md`](os/design-notes.md)
 - **Craft depth**: `os/craft/pm-craft.md`, `os/craft/founder-craft.md`, `os/craft/stage-gates.md`, `os/craft/prose-discipline.md`; the rest is in `os/craft/`
 - **Optional modules** (trackers, router, calendar, two repositories): [`os/environment-guide.md`](os/environment-guide.md)
+- **Scheduled tasks**, updates of this system included: [`os/scheduled-tasks/README.md`](os/scheduled-tasks/README.md)
 - **Claude Code setup**: [`CLAUDE.md`](CLAUDE.md)
 
 ## Identity
@@ -23,7 +24,7 @@ This is **not a code repo**. Product code lives in the dev repo named in `dev_re
 - Read company values from `.claude/os.config.json`, never from memory: `python3 .claude/state/scripts/os_config.py company.persona` prints one key.
 - Use the founder's name and pronouns from `founder`. The default is they/them.
 - The config never holds a key or a password.
-- A company value never goes into an OS file. OS files are overwritten by updates. What is yours to edit: `COMPANY.md`, the config, `raw/`, `work/`, `wiki/` pages, `tasks/`, `drift_terms.local.json` and `.claude/hooks/local_*.py`.
+- A company value never goes into an OS file. OS files are overwritten by updates. What is yours to edit: `COMPANY.md`, the config, `raw/`, `work/`, `wiki/` pages, `tasks/`, `drift_terms.local.json`, `.claude/hooks/local_*.py`, and your own agents, skills and scheduled tasks when their name starts with `local-`. To keep an edited OS file, add its path to `exclude` in the config: it then gets no updates.
 
 ## Layout
 

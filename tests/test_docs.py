@@ -10,6 +10,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import scaffold
+
 ROOT = Path(__file__).resolve().parents[1]
 T = ROOT / "template"
 SCRIPTS = T / ".claude/state/scripts"
@@ -142,6 +144,40 @@ class TestCommandsInTheDocs(unittest.TestCase):
                     self.assertTrue(helps[key], key)
                 for opt in re.findall(r"(?<=\s)--[a-z][a-z-]*", re.sub(r'"[^"]*"', "", rest)):
                     self.assertIn(opt, helps[key], f"{d.relative_to(T)}: {name}.py {rest.strip()}")
+
+
+class TestScheduledTasks(unittest.TestCase):
+    PAGES = {"hello", "nightly-goodbye", "weekly-os-health", "monthly-retro", "due-today", "os-sync", "dev-commit-digest"}
+
+    def test_each_page_has_step_0_and_a_row(self):
+        folder = T / "os/scheduled-tasks"
+        self.assertEqual(self.PAGES | {"README"}, {p.stem for p in folder.glob("*.md")})
+        index = (folder / "README.md").read_text(encoding="utf-8")
+        for name in self.PAGES:
+            text = (folder / f"{name}.md").read_text(encoding="utf-8")
+            self.assertIn(f"# Scheduled task: {name}\n", text)
+            self.assertRegex(text, r"## Step 0: Find (the|both) checkouts? or stop|## Step 0: Find the checkouts or stop")
+            self.assertRegex(text, rf'reply only "{name}: attach the workspace repository')
+            time = re.search(r"\*\*Default:\*\* .*?(\d\d:\d\d)", text).group(1)
+            self.assertRegex(index, rf"\| \[{name}\]\({name}\.md\) \| [^|]*{time} \|")
+
+    def test_only_the_nightly_close_may_merge(self):
+        for name in self.PAGES - {"nightly-goodbye"}:
+            self.assertNotIn("auto_merge", (T / f"os/scheduled-tasks/{name}.md").read_text(encoding="utf-8"), name)
+        self.assertIn("goodbye.auto_merge", (T / "os/scheduled-tasks/nightly-goodbye.md").read_text(encoding="utf-8"))
+        self.assertFalse(json.loads((T / ".claude/os.config.json").read_text(encoding="utf-8"))["goodbye"]["auto_merge"])
+
+    def test_the_port_baseline_names_shipped_pages(self):
+        state = json.loads((ROOT / ".port-state.json").read_text(encoding="utf-8"))
+        self.assertEqual(self.PAGES - {"os-sync"}, set(state["triggers"]))
+        for value in state["triggers"].values():
+            self.assertRegex(value, r"^[0-9a-f]{64}$")
+        self.assertRegex(state["last_port_sha"], r"^[0-9a-f]{40}$")
+
+    def test_the_example_answers_in_the_scaffold_prompt_work(self):
+        text = (ROOT / "SCAFFOLD.md").read_text(encoding="utf-8")
+        example = re.search(r"```json\n(.*?)```", text, re.S).group(1)
+        self.assertEqual("Acme Robotics PM", scaffold.build_config(json.loads(example))["company"]["persona"])
 
 
 class TestSetupScript(unittest.TestCase):

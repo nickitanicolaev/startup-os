@@ -1,6 +1,7 @@
 {
   "_note": "Every tracked file under template/, once. os = synced and overwritten. merge = joined key by key. seed = created once, then owned by the startup. source_map: path groups of the workspace this OS is extracted from (git pathspecs) to paths under template/; null = left out on purpose.",
   "schema_version": 1,
+  "version": "0.1.0",
   "managed_blocks": [
     ".gitattributes",
     ".gitignore"
@@ -343,6 +344,14 @@
       "os/research/karpathy-wiki-llm/primitive-query.md",
       "os/research/karpathy-wiki-llm/sources.md",
       "os/research/karpathy-wiki-llm/vs-rag.md",
+      "os/scheduled-tasks/README.md",
+      "os/scheduled-tasks/dev-commit-digest.md",
+      "os/scheduled-tasks/due-today.md",
+      "os/scheduled-tasks/hello.md",
+      "os/scheduled-tasks/monthly-retro.md",
+      "os/scheduled-tasks/nightly-goodbye.md",
+      "os/scheduled-tasks/os-sync.md",
+      "os/scheduled-tasks/weekly-os-health.md",
       "os/vendored-skills.md",
       "wiki/AGENTS.md",
       "wiki/CLAUDE.md",

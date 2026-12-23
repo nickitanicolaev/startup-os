@@ -14,10 +14,13 @@ What it does:
   2. Writes .claude/os.config.json first, because every hook and script reads it.
   3. Copies each file listed in os-manifest.json. In seed files it fills the placeholders company,
      founder and date. Other files are copied byte for byte.
+  4. Writes .claude/os.lock.json: the version, and what each OS file looked like. os_sync.py
+     compares with it to tell your edits from its own.
 It never commits, never uses the network and never writes outside TARGET.
 """
 import argparse
 import copy
+import hashlib
 import json
 import re
 import shutil
@@ -27,6 +30,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 TEMPLATE = HERE / "template"
 CONFIG = ".claude/os.config.json"
+LOCK = ".claude/os.lock.json"
+LOCK_SCHEMA = 1
+BLOCK = re.compile(r"^# managed block: startup-os.*?^# end managed block$", re.S | re.M)
 PLACEHOLDER = re.compile(r"\{\{(\w+)\}\}")
 
 sys.dont_write_bytecode = True
@@ -48,6 +54,50 @@ def load_manifest(path=HERE / "os-manifest.json"):
                 raise ScaffoldError(f"os-manifest.json lists {p} twice")
             out[p] = cls
     return out
+
+
+def read_text(path):
+    """UTF-8 text with \\n line ends, so a checkout with Windows line ends compares equal."""
+    return Path(path).read_bytes().decode("utf-8").replace("\r\n", "\n")
+
+
+def blob(text):
+    """The SHA that git gives a file with this text."""
+    data = text.encode("utf-8")
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def managed_block(text):
+    """The part of .gitignore or .gitattributes that startup-os owns, or None."""
+    found = BLOCK.findall(text)
+    return found[0] if len(found) == 1 else None
+
+
+def build_lock(manifest_file=HERE / "os-manifest.json", skip=lambda path: False):
+    """What this release puts into a startup. `skip` names the paths a startup excludes."""
+    data = json.loads(Path(manifest_file).read_text(encoding="utf-8"))
+    files, blocks, merge = {}, {}, {}
+    for p in data["files"]["os"]:
+        if skip(p):
+            continue
+        text = read_text(TEMPLATE / p)
+        if p in data["managed_blocks"]:
+            blocks[p] = blob(managed_block(text))
+        else:
+            files[p] = blob(text)
+    for p in data["files"]["merge"]:
+        if not skip(p):
+            merge[p] = json.loads(read_text(TEMPLATE / p))
+    return {"_note": "Written by scaffold.py and os_sync.py. Don't edit it: it is how an update tells your changes from its own.",
+            "schema_version": LOCK_SCHEMA, "version": data["version"], "files": files, "blocks": blocks,
+            "merge": merge, "manifest": data["files"]}
+
+
+def write_lock(target, lock):
+    text = json.dumps(lock, indent=1, ensure_ascii=False) + "\n"
+    dest = Path(target) / LOCK
+    if not dest.exists() or read_text(dest) != text:
+        dest.write_text(text, encoding="utf-8")
 
 
 def merged(base, over, path=""):
@@ -94,8 +144,8 @@ def scaffold(answers, target, keep_existing=False):
     cfg = build_config(answers)
     values = {"company": cfg["company"]["name"], "founder": cfg["founder"]["name"],
               "date": os_config.today(cfg).isoformat()}
-    existing = [p for p in manifest if (target / p).exists() or (target / p).is_symlink()]
-    kept = [p for p in existing if keep_existing and manifest[p] == "seed" and p != CONFIG]
+    existing = [p for p in [*manifest, LOCK] if (target / p).exists() or (target / p).is_symlink()]
+    kept = [p for p in existing if keep_existing and manifest.get(p) == "seed" and p != CONFIG]
     clash = sorted(set(existing) - set(kept))
     if clash:
         raise ScaffoldError("nothing written, these files already exist: " + ", ".join(clash))
@@ -121,6 +171,7 @@ def scaffold(answers, target, keep_existing=False):
         else:
             shutil.copy(TEMPLATE / p, dest)
         written.append(p)
+    write_lock(target, build_lock())
     return written, kept
 
 
