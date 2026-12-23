@@ -72,6 +72,6 @@ Run in a throwaway repository built from `tests/fixtures/answers.json`:
 
 ## Open for P4
 
-- **Licences, a founder decision.** 8 copied skills are listed as non-commercial (CC BY-NC-SA 4.0), and 3 have no confirmed licence. `template/os/vendored-skills.md` names them. Decide before v0.1.0 whether they stay.
+- **Licences, a founder decision.** 8 copied skills are listed as non-commercial (CC BY-NC-SA 4.0), and 3 have no confirmed licence. `template/os/vendored-skills.md` names them. The founder chose on 2026-12-23 to keep them for now. Decide again before v0.1.0.
 - The source workspace has a tenth agent, `orchestrator`, which is newer than the plan. It is left out, and `source_map` says so.
 - Replace the hand-written Linear and GitHub samples with captured ones, after one real run of each.

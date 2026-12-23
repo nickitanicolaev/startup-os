@@ -11,6 +11,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest import mock
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -26,6 +27,10 @@ class RemoteCase(unittest.TestCase):
     tracker_cfg = {}
 
     def setUp(self):
+        # The mock server is on this machine: reach it directly, whatever proxy is configured.
+        direct = mock.patch.dict(os.environ, NO_PROXY="127.0.0.1", no_proxy="127.0.0.1")
+        direct.start()
+        self.addCleanup(direct.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.repo = Path(self.tmp.name) / "acme-os"
