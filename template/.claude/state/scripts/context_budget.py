@@ -6,7 +6,7 @@ READ-ONLY, no network, no model calls. Tokens are estimated as bytes/4 (an appro
 `/context` in a fresh session for exact numbers). Output stays short so measuring costs almost nothing.
 
 Sections:
-  every turn   CLAUDE.md + AGENTS.md, skill listing (skips disable-model-invocation skills and
+  every turn   CLAUDE.md and what it imports, skill listing (skips disable-model-invocation skills and
                honours settings skillOverrides), agent listing
   per session  wiki/CLAUDE.md + wiki/AGENTS.md (auto-injected on the first wiki/ read), /hello
                main-thread reads, /goodbye body
@@ -91,7 +91,7 @@ def every_turn():
             chars += len(name) + len(fm.get("description", "")) + len(fm.get("when_to_use", ""))
     agent_chars = sum(len(frontmatter(f.read_text(encoding="utf-8")).get("description", ""))
                       for f in sorted((REPO / ".claude/agents").glob("*.md")) if not f.name.startswith("_"))
-    core = size("CLAUDE.md") + size("AGENTS.md")
+    core = sum(size(f) for f in ("CLAUDE.md", "AGENTS.md", "COMPANY.md", ".claude/os.config.json"))
     return {"core_bytes": core, "skills_listed": listed, "skills_hidden": hidden, "skills_name_only": name_only,
             "skill_listing_chars": chars, "agent_listing_chars": agent_chars,
             "tokens": tok(core) + tok(chars) + tok(agent_chars)}

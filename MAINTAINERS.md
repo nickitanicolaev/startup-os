@@ -29,6 +29,8 @@ The identifier scan knows no company names. When you port a change from a compan
 
 - **Add a file to the template:** add it to one class in `os-manifest.json`.
 - **Add a hook:** put it in `template/.claude/hooks/`, register it in `template/.claude/settings.json` by its `$CLAUDE_PROJECT_DIR` path, and test it from the working directory `/tmp` in `test_guards.py`.
+- **Add or change a skill:** `tests/test_docs.py` checks its name, its links, and that every script and option it cites exists. Skills reach tasks only through `tracker.py`. Never write an example that looks like a real temporary task ID: `tasks.py check --final` would fail on it.
+- **Change a contract doc:** keep the section numbers. Scripts, hooks and skills cite them.
 - **Add a config key:** add it to `DEFAULTS` in `os_config.py` and to the seed `template/.claude/os.config.json`, and check it in `problems()`.
 - **Add a tracker backend:** implement the operations of `tracker.py`. Skills and scripts call only that command.
 

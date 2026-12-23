@@ -6,6 +6,7 @@
     "INSTRUCTIONS.md",
     "README.md",
     "HOW-TO-USE.md",
+    "COMPANY.md",
     "wiki/AGENTS.md",
     "wiki/CLAUDE.md",
     "wiki/README.md",
@@ -17,7 +18,9 @@
     ".claude/state/sessions/README.md",
     ".claude/state/memory/MEMORY.md",
     ".claude/agents/*.md",
-    ".claude/skills/{hello,goodbye,ingest,query,lint,register,validate,consumed,kill,supersede,task,handoff,orchestrate,pm-gate}/*.md",
+    ".claude/skills/{hello,goodbye,ingest,query,lint,register,validate,consumed,kill,supersede,task,handoff,orchestrate,pm-gate,grill-me}/*.md",
+    ".claude/output-styles/*.md",
+    ".claude/rules/*.md",
     "os/*.md",
     "wiki/overviews/*.md"
   ],
