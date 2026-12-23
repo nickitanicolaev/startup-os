@@ -156,6 +156,68 @@ class TestGuardsFromAnotherFolder(Throwaway):
             self.assertIn("\n/acme-app/\n", (repo / ".gitignore").read_text(encoding="utf-8"))
 
 
+class TestRitualLoop(Throwaway):
+    """One day in a new workspace, from /hello to the /goodbye fold-in."""
+
+    def digest(self):
+        p = self.script("hello_digest", "--no-fetch", "--json")
+        self.assertEqual(0, p.returncode, p.stdout + p.stderr)
+        return json.loads(p.stdout)
+
+    def test_hello_register_goodbye(self):
+        repo, doc = self.repo, "work/sales/deliverables/pilot-terms.md"
+        # /hello Step 0
+        self.assertIn("TRACKER: ok", self.script("tracker", "view", "--write").stdout)
+        self.assertEqual([], self.digest()["tasks"]["active"])
+        self.assertEqual("OS: OK", self.script("health_check").stdout.strip().split("\n")[-1])
+
+        # /register on a new deliverable creates an in-house task
+        (repo / doc).write_text("# Pilot terms\n\nDraft terms for the first customers.\n", encoding="utf-8")
+        p = self.script("register_pointer", doc, "--title", "Pilot terms", "--intent", "draft terms for the first customers")
+        self.assertEqual(0, p.returncode, p.stdout + p.stderr)
+        pointer = (repo / "wiki/pointers/pilot-terms-status.md").read_text(encoding="utf-8")
+        tid = re.search(r"^task_id: (SALES-new-\w{6})$", pointer, re.M).group(1)
+        self.assertTrue((repo / f"tasks/{tid}.md").exists())
+        self.assertIn(tid, self.script("tracker", "find", "--key", "doc:pilot-terms").stdout)
+
+        # the deliverable's task gate, then the next /hello sees the task
+        self.assertIn(f"TRACKER: ok {tid}", self.script("tracker", "set-due", tid, "2030-01-31").stdout)
+        self.script("tracker", "view", "--write")
+        self.assertEqual([tid], [t["id"] for t in self.digest()["tasks"]["active"]])
+        self.assertEqual("OS: OK", self.script("health_check").stdout.strip().split("\n")[-1])
+        self.assertIn("Findings: 0", self.script("lint_wiki", "--strict").stdout)
+        git(repo, "add", "-A")
+        git(repo, "commit", "-q", "-m", "register pilot terms")
+
+        # another chat pushed its branch; the dry run lists it and merges nothing
+        origin = repo.parent / "origin.git"
+        git(repo, "init", "-q", "--bare", str(origin))
+        git(repo, "remote", "add", "origin", str(origin))
+        git(repo, "push", "-q", "origin", "main")
+        git(repo, "checkout", "-q", "-b", "claude/other-chat")
+        self.script("tracker", "create", "--title", "Call five customers", "--prefix", "SALES")
+        git(repo, "add", "-A")
+        git(repo, "commit", "-q", "-m", "plan customer calls")
+        git(repo, "push", "-q", "origin", "claude/other-chat")
+        git(repo, "checkout", "-q", "-b", "claude/closing-chat", "main")
+        git(repo, "branch", "-q", "-D", "claude/other-chat")
+        head = git(repo, "rev-parse", "HEAD")
+        p = self.script("goodbye_collect", "--dry-run")
+        self.assertEqual(0, p.returncode, p.stdout + p.stderr)
+        self.assertIn("claude/other-chat", p.stdout)
+        self.assertEqual((head, ""), (git(repo, "rev-parse", "HEAD"), git(repo, "status", "--porcelain")))
+
+        # the real close folds it in and numbers every task, mentions included
+        p = self.script("goodbye_collect", "--merge")
+        self.assertEqual(0, p.returncode, p.stdout + p.stderr)
+        self.assertEqual(0, self.script("tasks", "assign").returncode)
+        self.script("tracker", "view", "--write")
+        self.assertEqual(0, self.script("tasks", "check", "--final").returncode)
+        self.assertEqual({"SALES-001.md", "SALES-002.md", "README.md"}, {x.name for x in (repo / "tasks").iterdir()})
+        self.assertNotIn("-new-", (repo / "wiki/pointers/pilot-terms-status.md").read_text(encoding="utf-8"))
+        self.assertIn("Findings: 0", self.script("lint_wiki", "--strict").stdout)
+
+
 class TestTasksAcrossBranches(Throwaway):
     def ci_task_step(self, repo, ref):
         """Run the task step of the shipped workflow, exactly as written there."""

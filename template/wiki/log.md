@@ -4,7 +4,9 @@ One entry per change to the wiki, newest first, 60 words at most. The heading fo
 
 `## [YYYY-MM-DD] <operation> | <what changed>`
 
-Operations: ingest, query, lint, register, validate, consumed, kill, supersede, edit, meta, goodbye.
+Operations: ingest, query, lint, register, validate, consumed, kill, supersede, edit, refactor, meta, goodbye, sales.
+
+`sales` marks a real sales move (outreach sent, demo held, proposal sent, reply received, pilot or payment agreed). `/hello` counts the days since the last one.
 
 ## [{{date}}] meta | wiki created from startup-os
 

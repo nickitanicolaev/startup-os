@@ -1,0 +1,58 @@
+# How to use this workspace
+
+**Start every working session with `/hello` and close the day with `/goodbye`.** Everything else is on demand. The rules are in [AGENTS.md](AGENTS.md); this page is the short guide for people.
+
+## The session
+
+1. **`/hello`.** The agent refreshes the state pages, runs the digest and the health check, and gives a status of at most 12 lines:
+   - first the win condition and the days since the last sales move
+   - then what is in progress, blocked and pending, the top task and any flags
+   - last `OS: OK` or `OS: DEGRADED (...)`. A red item is never skipped silently.
+2. **Work.** Ask for what you need. The agent asks numbered questions and recommends an answer to each.
+3. **`/goodbye`**, once a day. The agent folds in your other chats, shows every edit in one batch, applies them after your yes, and opens one pull request.
+
+## Where things live
+
+| Thing | Place |
+|---|---|
+| Who we are | `COMPANY.md` |
+| Company settings | `.claude/os.config.json` |
+| Tasks | The tracker, through `/task`. The wiki shows a summary. |
+| Decisions, signals | `wiki/decisions/`, `wiki/signals/` |
+| Living documents | `work/<domain>/reference/` |
+| One-time documents | `work/<domain>/deliverables/`, retired to `done/` or `archived/` |
+| What a specialist knows | `wiki/overviews/<domain>.md` |
+| What happened when | `wiki/log.md`, newest first |
+
+## Commands
+
+| You want to | Command |
+|---|---|
+| Start the session, close the day | `/hello`, `/goodbye` |
+| Bring a new source from `raw/` into the wiki | `/ingest` |
+| Ask the wiki | `/query` |
+| Check the wiki's health | `/lint` |
+| Add or change a task | `/task` |
+| Record a new document | `/register`, after the agent asks "deliverable or reference?" |
+| Sign off a draft | `/validate <path>` |
+| Retire a document | `/consumed` (done), `/supersede` (replaced), `/kill` (dead) |
+| Hand something to the team | `/handoff <slug>` |
+| Find your own bottlenecks | `/orchestrate` |
+| Audit a decision or a scope | `/pm-gate <path>` |
+| Stress-test an idea | `/grill-me` |
+
+## Specialists
+
+The agent delegates bounded work (brand, copy, legal, design, sales, finance, investor relations, social media, search) to specialists. Each reads its `wiki/overviews/<domain>.md` when it starts, so edit that page to change what it knows.
+
+## Writing
+
+Every answer and document follows the prose floor and length budgets in [AGENTS.md](AGENTS.md): the verdict first, chat in 8 lines, a TL;DR in 40 words. A hook warns when a page runs over. Nothing is blocked.
+
+## When something feels wrong
+
+- **The agent acts like a generic assistant**: it skipped `/hello`.
+- **A hook denied something**: read the reason. Most denials are deliberate: `raw/` is immutable, the dev repo is read-only, a new document needs a kind folder, a protected person needs your yes.
+- **A specialist ignores a recent change**: update its overview, then launch it again.
+- **`OS: DEGRADED`**: the health check names the broken part. Ask the agent to fix it.
+- **You forgot a decision**: `/query` it.
