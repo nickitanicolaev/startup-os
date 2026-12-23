@@ -3,3 +3,9 @@ __pycache__/
 .DS_Store
 *.swp
 *.tmp
+# Keys and passwords never belong in git
+.env
+.env.*
+!.env.example
+*.pem
+credentials.json

@@ -23,7 +23,7 @@
 
 CI runs both. Never weaken a check, skip a test or mark one as expected to fail.
 
-The identifier scan knows no company names. When you port a change from a company's workspace, also scan contents, paths, commit messages, the branch name and the pull request text against that company's private list of names. The list never enters this repository. Report a hit by file and line, never by its text.
+The identifier scan knows no company names. When you port a change from a company's workspace, also scan contents, paths, commit messages, the branch name and the pull request text against that company's private list of names. The list never enters this repository. Report a hit by file and line, never by its text. This repository is public, and a pushed commit or a draft pull request stays readable: scan before the first push, and push nothing while there is a hit.
 
 ## Common changes
 

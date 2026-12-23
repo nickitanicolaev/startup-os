@@ -1,4 +1,11 @@
 # managed block: startup-os (keep your own lines below the end marker)
+# Keys and passwords never belong in git
+.env
+.env.*
+!.env.example
+*.pem
+credentials.json
+
 # Python
 __pycache__/
 *.pyc
