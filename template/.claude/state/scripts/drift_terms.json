@@ -22,6 +22,7 @@
     ".claude/output-styles/*.md",
     ".claude/rules/*.md",
     "os/*.md",
+    "os/craft/*.md",
     "wiki/overviews/*.md"
   ],
   "retired": [
@@ -57,6 +58,7 @@
     "- **20"
   ],
   "planned_outputs": [
+    "wiki/concepts/product/marketing-context.md",
     "work/relations/reference/data-room-index.md",
     "work/relations/reference/pitch-narrative.md",
     "work/relations/reference/ir-cadence.md",

@@ -20,4 +20,8 @@
   - documents: `/register`, `/validate`, `/handoff`, `/consumed`, `/supersede`, `/kill`
   - tasks: `/task`
   - judgment: `/orchestrate`, `/pm-gate`, `/grill-me`
+- 9 specialists: brand, copy, legal, product design, sales, finance, investor relations, social media, search
+- 14 craft guides in `os/craft/`, the wiki method's research notes, and `os/environment-guide.md` for the optional modules
+- 58 skills for product, marketing, sales, search and design. 57 skills in this workspace are copies of other people's work, listed with source and licence in `os/vendored-skills.md`
+- Plane, Linear and GitHub as task trackers, next to the in-house files
 - The `Startup PM` output style, two path-scoped rules, and `os/design-notes.md` with the reason behind each rule

@@ -21,6 +21,7 @@ FOUNDER = "Ada Example"
 DEV_NAME = "acme-app"
 DEV_SLUG = f"acme-robotics/{DEV_NAME}"
 DEV_ORIGIN = f"https://github.com/{DEV_SLUG}"
+PLANE_PROJECT = "-".join(("0" * 8, "0" * 4, "4" + "0" * 3, "8" + "0" * 3, "0" * 11 + "1"))
 PERSON = {"name": "Grace Sample", "tokens": ["grace", "sample"]}
 
 CONFIG = {
@@ -57,7 +58,7 @@ def load(script, repo):
     """Import a script bound to `repo`: scripts read OS_REPO once, when they are imported. The
     scripts it imports in turn are dropped first, so they bind to the same repo."""
     os.environ["OS_REPO"] = str(repo)
-    for name in ("dev_repo", "tasks", "tracker"):
+    for name in ("dev_repo", "tasks", "tracker", "tracker_remote"):
         sys.modules.pop(name, None)
     spec = importlib.util.spec_from_file_location(f"{script}_{abs(hash(str(repo)))}", SCRIPTS / f"{script}.py")
     mod = importlib.util.module_from_spec(spec)

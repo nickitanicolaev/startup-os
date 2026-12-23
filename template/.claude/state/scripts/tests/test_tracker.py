@@ -116,9 +116,11 @@ class TestTracker(RepoCase):
         self.assertIn("no task", self.tracker("get", "PM-404", code=2))
         self.assertFalse((self.repo / "tasks").exists())
 
-    def test_another_backend_stops_instead_of_writing_here(self):
-        F.write_config(self.repo, tracker={"backend": "linear"})
-        self.assertIn("not available", self.tracker("create", "--title", "x", code=2))
+    def test_a_backend_without_its_settings_stops_instead_of_writing_here(self):
+        for name, key in (("plane", "workspace"), ("linear", "team"), ("github", "repo")):
+            F.write_config(self.repo, tracker={"backend": name})
+            self.assertIn(f"tracker.{name}.{key} is missing", self.tracker("create", "--title", "x", code=2))
+        self.assertFalse((self.repo / "tasks").exists())
 
     def test_view_rebuilds_only_the_active_table(self):
         page = self.repo / VIEW
@@ -235,7 +237,11 @@ class TestOsConfig(unittest.TestCase):
         for over, want in (({"schema_version": 2}, "schema_version"), ({"company": {"name": ""}}, "company.name"),
                            ({"timezone": "Mars/Base"}, "timezone"), ({"dev_repo": "acme-app"}, "dev_repo"),
                            ({"protected_people": [{"name": "Grace"}]}, "tokens"), ({"tracker": {"backend": "paper"}}, "backend"),
-                           ({"tracker": {"api_key": "abc"}}, "looks like a secret"), ({"company": "Acme"}, "must be an object")):
+                           ({"tracker": {"api_key": "abc"}}, "looks like a secret"),
+                           ({"tracker": {"status_map": {"doing": "Doing"}}}, "status_map"),
+                           ({"tracker": {"backend": "github", "github": {"repo": "acme"}}}, "tracker.github.repo"),
+                           ({"tracker": {"backend": "plane", "plane": {"workspace": "acme", "project_id": F.PLANE_PROJECT,
+                                                                       "api": "http://acme.example.com"}}}, "https"), ({"company": "Acme"}, "must be an object")):
             cfg, err = self.load({**F.CONFIG, **over})
             self.assertIn(want, err or "", over)
             self.assertEqual(self.C.DEFAULTS, cfg)

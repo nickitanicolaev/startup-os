@@ -1,0 +1,68 @@
+[
+ {
+  "tool": "list_issues",
+  "arguments": {
+   "owner": "acme-robotics",
+   "repo": "ops",
+   "state": "OPEN",
+   "perPage": 100
+  },
+  "result": {
+   "issues": [
+    {
+     "number": 12,
+     "title": "Pilot terms",
+     "body": "- Key: `doc:pilot-terms`\n- Owner: Ada\n- Link: `work/sales/deliverables/pilot-terms.md`\n\nAgree the pilot.",
+     "state": "OPEN",
+     "labels": [
+      "prefix:SALES",
+      "priority:high",
+      "due:2031-02-01",
+      "status:in-progress",
+      "customer"
+     ],
+     "html_url": "https://github.com/acme-robotics/ops/issues/12",
+     "created_at": "2031-01-02T09:00:00Z",
+     "updated_at": "2031-01-03T09:00:00Z"
+    }
+   ],
+   "pageInfo": {
+    "hasNextPage": true,
+    "endCursor": "c1"
+   },
+   "totalCount": 2
+  }
+ },
+ {
+  "tool": "list_issues",
+  "arguments": {
+   "after": "c1"
+  },
+  "result": {
+   "issues": [
+    {
+     "number": 14,
+     "title": "Marker only",
+     "body": "x\n\n<!-- due: 2031-03-01 -->",
+     "state": "OPEN",
+     "labels": [
+      {
+       "name": "prefix:PM"
+      }
+     ],
+     "html_url": "https://github.com/acme-robotics/ops/issues/14",
+     "created_at": "2031-01-02T09:00:00Z",
+     "updated_at": "2031-01-03T09:00:00Z",
+     "assignees": [
+      {
+       "login": "lin-dev"
+      }
+     ]
+    }
+   ],
+   "pageInfo": {
+    "hasNextPage": false
+   }
+  }
+ }
+]

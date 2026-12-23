@@ -178,8 +178,11 @@ Take the open tasks from `python3 .claude/state/scripts/tracker.py list`:
 2. **In progress for 5 days without a change**: ask "<ID> has been open <N> days. Still active, or drop it?"
 3. **New work agreed today**: a task with a title, prefix, owner, and a date if there is one.
 4. **Unfinished cancels**: `task_retire_pending:` in `wiki/pointers/`. The helper retries them.
+5. **Open agent calls** (Linear, GitHub): sweep `python3 .claude/state/scripts/tracker.py pending` as `/task` describes.
 
 The changes go into `tasks[]` of the spec. The helper runs them through `tracker.py`. Never report a change the tracker did not confirm.
+
+**Linear and GitHub:** the helper starts each change but can't make the tool call, so it reports `pending <intent>`. You finish them after it returns and the guard file is gone: `tracker.py pending`, call, confirm. Then `view --write`.
 
 ---
 

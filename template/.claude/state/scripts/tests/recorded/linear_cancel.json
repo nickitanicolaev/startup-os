@@ -1,0 +1,58 @@
+[
+ {
+  "tool": "save_issue",
+  "arguments": {
+   "id": "ACME-12",
+   "state": "Canceled"
+  },
+  "result": {
+   "id": "ACME-12",
+   "title": "Pilot terms",
+   "description": "- Key: `doc:pilot-terms`\n- Owner: Ada\n- Prefix: SALES\n- Link: `work/sales/deliverables/pilot-terms.md`\n\nAgree the pilot.",
+   "status": "Canceled",
+   "statusType": "canceled",
+   "priority": {
+    "value": 2,
+    "name": "High"
+   },
+   "dueDate": "2031-02-01",
+   "labels": [],
+   "createdAt": "2031-01-02T09:00:00.000Z",
+   "updatedAt": "2031-01-03T09:00:00.000Z",
+   "url": "https://linear.app/acme/issue/ACME-12"
+  }
+ },
+ {
+  "tool": "save_comment",
+  "arguments": {
+   "issueId": "ACME-12",
+   "body": "cancelled: no budget"
+  },
+  "result": {
+   "id": "c-1",
+   "body": "cancelled: no budget"
+  }
+ },
+ {
+  "tool": "get_issue",
+  "arguments": {
+   "id": "ACME-12"
+  },
+  "result": {
+   "id": "ACME-12",
+   "title": "Pilot terms",
+   "description": "- Key: `doc:pilot-terms`\n- Owner: Ada\n- Prefix: SALES\n- Link: `work/sales/deliverables/pilot-terms.md`\n\nAgree the pilot.",
+   "status": "Canceled",
+   "statusType": "canceled",
+   "priority": {
+    "value": 2,
+    "name": "High"
+   },
+   "dueDate": "2031-02-01",
+   "labels": [],
+   "createdAt": "2031-01-02T09:00:00.000Z",
+   "updatedAt": "2031-01-03T09:00:00.000Z",
+   "url": "https://linear.app/acme/issue/ACME-12"
+  }
+ }
+]

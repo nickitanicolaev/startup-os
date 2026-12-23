@@ -41,7 +41,7 @@ TRACKER_OBJECTS = {"issue", "issues", "task", "tasks", "subtask", "ticket", "tic
                    "comment", "comments", "project", "projects", "initiative", "milestone", "milestones", "cycle",
                    "cycles", "sprint", "module", "modules", "label", "labels", "attachment", "document", "card",
                    "board", "state", "status", "worklog", "intake", "relation", "dependency", "view", "property"}
-TRACKER_CLI = re.compile(r"\btracker\.py\b[^|;&\n]*?\s(create|update-status|set-due|link-doc|attach|cancel|view\s+--write)\b"
+TRACKER_CLI = re.compile(r"\btracker\.py\b[^|;&\n]*?\s(create|update-status|set-due|link-doc|attach|cancel|confirm|drop|view\s+--write)\b"
                          r"|\btasks\.py\b[^|;&\n]*?\sassign\b")
 GIT_WRITE_RE = re.compile(
     r"\bgit\s+(?:-[Cc]\s+\S+\s+|--?[\w-]+(?:=\S+)?\s+)*"

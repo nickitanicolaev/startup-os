@@ -28,6 +28,14 @@ CONFIG = ".claude/os.config.json"
 SCHEMA_VERSION = 1
 PREFIXES = ["PM", "DES", "SMM", "SALES", "LEG", "REL", "FIN", "IR", "BRAND", "MKT", "OPS", "ENG"]
 BACKENDS = ("inhouse", "plane", "linear", "github")
+STATUSES = ("backlog", "todo", "in-progress", "blocked", "done", "cancelled")
+# What each external tracker needs in its own block. Plane also takes `api`, for a self-hosted server.
+TRACKER_BLOCK = {
+    "plane": {"workspace": (r"[\w-]+", "the workspace slug"),
+              "project_id": (r"[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}", "the project's UUID")},
+    "linear": {"team": (r"\S(?:.*\S)?", "the team's name or key")},
+    "github": {"repo": (r"[\w.-]+/[\w.-]+", "owner/name")},
+}
 DEFAULTS = {
     "schema_version": SCHEMA_VERSION,
     "company": {"name": "", "persona": ""},
@@ -101,6 +109,17 @@ def problems(raw):
         bad.append(f"tracker.backend must be one of {', '.join(BACKENDS)}")
     if not _is_str_list(tr.get("prefixes")) or not all(re.fullmatch(r"[A-Z]{2,8}", p) for p in tr["prefixes"]):
         bad.append("tracker.prefixes must be a list of 2-8 capital letters each")
+    names = tr["status_map"]
+    if not isinstance(names, dict) or not all(k in STATUSES and isinstance(v, str) and v.strip() for k, v in names.items()):
+        bad.append(f"tracker.status_map must map {', '.join(STATUSES)} to names in the tracker")
+    if tr.get("backend") in TRACKER_BLOCK:
+        block = tr.get(tr["backend"])
+        for key, (pattern, example) in TRACKER_BLOCK[tr["backend"]].items():
+            if not isinstance(block, dict) or not re.fullmatch(pattern, str(block.get(key) or "")):
+                bad.append(f"tracker.{tr['backend']}.{key} is missing or wrong (expected {example})")
+        api = block.get("api") if isinstance(block, dict) else None
+        if api and not re.match(r"https://[\w.-]+|http://(?:127\.0\.0\.1|localhost)[:/]", str(api)):
+            bad.append("tracker.plane.api must be an https address")
     if not isinstance(cfg["exclude"], list):
         bad.append("exclude must be a list")
 

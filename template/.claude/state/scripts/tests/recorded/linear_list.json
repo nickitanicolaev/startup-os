@@ -1,0 +1,72 @@
+[
+ {
+  "tool": "list_issues",
+  "arguments": {
+   "team": "Acme",
+   "limit": 100
+  },
+  "result": {
+   "issues": [
+    {
+     "id": "ACME-12",
+     "title": "Pilot terms",
+     "description": "- Key: `doc:pilot-terms`\n- Owner: Ada\n- Prefix: SALES\n- Link: `work/sales/deliverables/pilot-terms.md`\n\nAgree the pilot.",
+     "status": "In Progress",
+     "statusType": "started",
+     "priority": {
+      "value": 2,
+      "name": "High"
+     },
+     "dueDate": "2031-02-01",
+     "labels": [],
+     "createdAt": "2031-01-02T09:00:00.000Z",
+     "updatedAt": "2031-01-03T09:00:00.000Z",
+     "url": "https://linear.app/acme/issue/ACME-12"
+    },
+    {
+     "id": "ACME-13",
+     "title": "Shipped",
+     "description": "- Key: `doc:pilot-terms`\n- Owner: Ada\n- Prefix: SALES\n- Link: `work/sales/deliverables/pilot-terms.md`\n\nAgree the pilot.",
+     "status": "Done",
+     "statusType": "completed",
+     "priority": {
+      "value": 2,
+      "name": "High"
+     },
+     "dueDate": "2031-02-01",
+     "labels": [],
+     "createdAt": "2031-01-02T09:00:00.000Z",
+     "updatedAt": "2031-01-03T09:00:00.000Z",
+     "url": "https://linear.app/acme/issue/ACME-13"
+    }
+   ],
+   "hasNextPage": true,
+   "cursor": "c1"
+  }
+ },
+ {
+  "tool": "list_issues",
+  "arguments": {
+   "cursor": "c1"
+  },
+  "result": {
+   "issues": [
+    {
+     "id": "ACME-14",
+     "title": "Renamed state",
+     "description": null,
+     "status": "Being reviewed",
+     "statusType": "started",
+     "priority": null,
+     "dueDate": null,
+     "labels": [],
+     "createdAt": "2031-01-02T09:00:00.000Z",
+     "updatedAt": "2031-01-03T09:00:00.000Z",
+     "url": "https://linear.app/acme/issue/ACME-14",
+     "assignee": "Lin Dev"
+    }
+   ],
+   "hasNextPage": false
+  }
+ }
+]

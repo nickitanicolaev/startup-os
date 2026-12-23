@@ -43,7 +43,21 @@
 
 ## Specialists
 
-The agent delegates bounded work (brand, copy, legal, design, sales, finance, investor relations, social media, search) to specialists. Each reads its `wiki/overviews/<domain>.md` when it starts, so edit that page to change what it knows.
+The agent delegates bounded work to 9 specialists. Each reads its overview when it starts, so edit that page to change what it knows.
+
+| Ask for | Specialist | It knows |
+|---|---|---|
+| Positioning, voice, messaging | `brand-specialist` | `wiki/overviews/brand.md` |
+| Page copy, emails, microcopy | `copy-specialist` | `wiki/overviews/brand.md`, `wiki/overviews/marketing.md` |
+| Contracts, equity, privacy (always reviewed by a lawyer) | `legal-specialist` | `wiki/overviews/legal.md` |
+| Screens, flows, accessibility | `product-designer` | `wiki/overviews/design.md` |
+| Customer profile, discovery, pricing, outbound | `sales-specialist` | `wiki/overviews/sales.md` |
+| Runway, unit economics, dilution | `finance-specialist` | `wiki/overviews/financial.md` |
+| Investor updates, calls, pitch | `ir-specialist` | `wiki/overviews/fundraise-ir.md` |
+| Social media | `smm-specialist` | `wiki/overviews/marketing.md` |
+| Search and AI search | `seo-specialist` | `wiki/overviews/marketing.md` |
+
+Craft skills for smaller questions: [os/craft/skill-loadout.md](os/craft/skill-loadout.md). Connecting Plane, Linear, GitHub or a calendar: [os/environment-guide.md](os/environment-guide.md).
 
 ## Writing
 

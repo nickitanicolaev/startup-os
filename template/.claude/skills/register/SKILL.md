@@ -61,7 +61,7 @@ python3 .claude/state/scripts/register_pointer.py <work/...md> \
   --title "<Title>" --intent "<what it is for, no conclusions>" [--kind "<type>"] [--tags a,b]
 ```
 
-It writes the pointer, a line in `wiki/index.md`, an entry in `wiki/log.md`, and a tracker task with the key `doc:<slug>`, whose ID lands in `task_id:`. Running it twice changes nothing. It refuses `work/research/`. When the tracker can't be reached, the registration still succeeds: say so in one line and create the task later with `/task`.
+It writes the pointer, a line in `wiki/index.md`, an entry in `wiki/log.md`, and a tracker task with the key `doc:<slug>`, whose ID lands in `task_id:`. Running it twice changes nothing. It refuses `work/research/`. When the tracker can't be reached, the registration still succeeds: say so in one line and create the task later with `/task`. With Linear or GitHub the output holds a `TRACKER: agent-call` line: make the call and confirm it as `/task` describes under "Agent calls", then write the new ID into the pointer's `task_id:`.
 
 Add `--no-task` when the document needs no task of its own, for example a reference page.
 

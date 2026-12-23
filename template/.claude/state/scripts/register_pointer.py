@@ -117,6 +117,8 @@ def register_task(slug, rel, title, intent):
     m = re.search(r"^TRACKER: ok (\S+)", p.stdout, re.M)
     if m:
         return m.group(1), None
+    if p.returncode == 3:  # linear and github: the agent makes the call, then writes the ID into the pointer
+        return None, p.stdout.strip()
     lines = (p.stdout + p.stderr).strip().splitlines()
     return None, lines[-1][:160] if lines else "no TRACKER line"
 

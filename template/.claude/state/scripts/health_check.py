@@ -3,7 +3,8 @@
 
 Usage: python3 .claude/state/scripts/health_check.py [--json] [--no-network]
 Runs in /hello Step 0 (with the digest), in the weekly health run, and on demand. Read-only;
-the only network call is one `git ls-remote` (skipped with --no-network). Always exits 0.
+the only network calls are one `git ls-remote` and, with
+the Plane tracker, one read of its states (both skipped with --no-network). Always exits 0.
 The last line is the verdict:
   OS: OK | OS: DEGRADED (<failing checks>)
 
@@ -16,7 +17,8 @@ Checks (status ok | warn | fail | off):
              every guard is off.
   agents     every .claude/agents/*.md has a valid model + effort
   tracker    the task tracker; `off` when tasks live in this repo (tasks/) and nothing external
-             is needed; fails on a duplicate or malformed task file
+             is needed; fails on a duplicate or malformed task file. Plane: the key works and every
+             status has a state. Linear, GitHub: writes that the agent never confirmed.
   dev-repo   the dev repo's checkout is found and its branch is readable; `off` when none is set
   router     Jev router: `off` unless enabled; kill switch, error rate over the last 20 launches
   git        commits on this branch not yet on origin/main; unmerged claude/* session branches
@@ -38,6 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dev_repo  # noqa: E402
 import os_config  # noqa: E402
 import tasks  # noqa: E402
+import tracker  # noqa: E402
 
 REPO = Path(os.environ.get("OS_REPO") or Path(__file__).resolve().parents[3])
 VALID_MODELS = {"sonnet", "opus", "haiku", "fable", "inherit"}
@@ -119,10 +122,20 @@ def check_agents():
     return "ok", f"{len(files)} briefs, models + effort valid"
 
 
-def check_tracker():
+def check_tracker(network=True):
     backend = os_config.load(REPO)[0]["tracker"]["backend"]
+    if backend == "plane":
+        if not network:
+            return "ok", "Plane, not asked (network off)"
+        try:
+            return tracker.backend(REPO).check()
+        except tracker.TrackerError as e:
+            return "fail", str(e)
     if backend != "inhouse":
-        return "fail", f"tracker backend '{backend}' is not available in this version (use inhouse)"
+        waiting = [i["intent"] for i in tracker.intents(REPO) if i["intent"].startswith("w-")]
+        if waiting:
+            return "warn", f"{len(waiting)} {backend} write(s) never confirmed (tracker.py pending): {', '.join(waiting[:3])}"
+        return "ok", f"{backend}, through the agent's MCP tools; no open writes"
     bad = tasks.problems(REPO)
     if bad:
         return "fail", "; ".join(bad[:3]) + (" …" if len(bad) > 3 else "")
@@ -295,7 +308,7 @@ ORDER = ["config", "hooks", "hooks-live", "agents", "tracker", "dev-repo", "rout
 
 def collect(network=True):
     fns = {"config": check_config, "hooks": check_hooks, "hooks-live": check_hooks_live, "agents": check_agents,
-           "tracker": check_tracker,
+           "tracker": lambda: check_tracker(network),
            "dev-repo": check_dev_repo, "router": check_router, "git": lambda: check_git(network),
            "shallow": check_shallow, "ceremony": check_ceremony}
     out = {}
