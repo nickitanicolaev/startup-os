@@ -2,7 +2,7 @@
 
 | Phase | Scope | Date | Pull request | Checks |
 |---|---|---|---|---|
-| P1 | Core skeleton, config, scanners, scripts, hooks, in-house tracker | 2026-12-23 | (this pull request) | all green |
+| P1 | Core skeleton, config, scanners, scripts, hooks, in-house tracker | 2026-12-23 | [#1](../../pull/1) | all green |
 | P2 | Contract docs, core skills, output style, rules, design notes | | | |
 | P3 | Specialists, craft docs, vendored skills, tracker backends, environment guide | | | |
 | P4 | Sync, migrations, scaffold prompt, scheduled-task templates, v0.1.0 | | | |
