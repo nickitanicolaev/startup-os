@@ -247,6 +247,22 @@ class TestOsDrift(unittest.TestCase):
             self.assertTrue(any("settings" in x for x in res["retired"]))
             self.assertEqual(0, D.main(["--ci"]))
 
+    def test_a_local_agent_keeps_the_stated_count_right(self):
+        mod = load(SCRIPTS / "os_drift.py")
+        with tempfile.TemporaryDirectory() as d:
+            mod.REPO = Path(d)
+            (mod.REPO / ".claude/agents").mkdir(parents=True)
+            for name in ("a", "b", "local-c"):
+                (mod.REPO / f".claude/agents/{name}.md").write_text("x")
+            self.assertEqual({2, 3}, mod.reality()["specialists"])
+
+    def test_exclude_takes_plain_paths_only(self):
+        check = load(SCRIPTS / "os_config.py").exclude_problem
+        self.assertIsNone(check([]))
+        self.assertIsNone(check([".claude/skills/kill/", "os/design-notes.md"]))
+        for bad in (None, "os", [1], ["/"], ["/x"], ["../x"], ["a/../b"], ["os/*"]):
+            self.assertTrue(check(bad), bad)
+
     def test_ci_fails_only_on_config(self):
         d, D = self.fixture(model="other-model-4")
         with d:

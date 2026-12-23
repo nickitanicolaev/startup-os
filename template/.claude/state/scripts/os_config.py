@@ -66,6 +66,15 @@ def _is_str_list(v):
     return isinstance(v, list) and all(isinstance(x, str) and x.strip() for x in v)
 
 
+def exclude_problem(items):
+    """What is wrong with `exclude`, or None. os_sync.py of startup-os reads the same list."""
+    if not isinstance(items, list) or not all(isinstance(x, str) and x.strip("/") for x in items):
+        return "exclude must be a list of paths"
+    if any(x.startswith(("/", "./")) or ".." in x.split("/") or "*" in x or "\\" in x for x in items):
+        return "exclude takes plain paths from the repository root; a folder ends in /"
+    return None
+
+
 def problems(raw):
     """Every reason this parsed config is not usable, as short lines."""
     if not isinstance(raw, dict):
@@ -120,8 +129,8 @@ def problems(raw):
         api = block.get("api") if isinstance(block, dict) else None
         if api and not re.match(r"https://[\w.-]+|http://(?:127\.0\.0\.1|localhost)[:/]", str(api)):
             bad.append("tracker.plane.api must be an https address")
-    if not isinstance(cfg["exclude"], list):
-        bad.append("exclude must be a list")
+    if exclude_problem(cfg["exclude"]):
+        bad.append(exclude_problem(cfg["exclude"]))
 
     def walk(node, path):
         if isinstance(node, dict):

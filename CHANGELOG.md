@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.1.0
 
 - Workspace skeleton: `raw/`, `work/`, `wiki/` and `tasks/`, with 7 state pages, 10 domain overviews, an index, a log and 15 page templates
 - One config file, `.claude/os.config.json`, for every company value
@@ -24,4 +24,7 @@
 - 14 craft guides in `os/craft/`, the wiki method's research notes, and `os/environment-guide.md` for the optional modules
 - 58 skills for product, marketing, sales, search and design. 57 skills in this workspace are copies of other people's work, listed with source and licence in `os/vendored-skills.md`
 - Plane, Linear and GitHub as task trackers, next to the in-house files
+- `os_sync.py`, which updates a workspace to a new release. It keeps your settings, your pages and `local-` files, refuses to overwrite an OS file you edited, and honours `exclude` in the config. `.claude/os.lock.json` records what is installed.
+- `SCAFFOLD.md`, the prompt that sets up a startup from an interview
+- 7 scheduled-task templates in `os/scheduled-tasks/`: `hello`, `nightly-goodbye`, `weekly-os-health`, `monthly-retro`, `due-today`, `os-sync`, `dev-commit-digest`
 - The `Startup PM` output style, two path-scoped rules, and `os/design-notes.md` with the reason behind each rule

@@ -83,7 +83,9 @@ def registered_hooks():
 
 
 def reality():
-    return {"specialists": {len(list((REPO / ".claude/agents").glob("*.md")))},
+    agents = [p.name for p in (REPO / ".claude/agents").glob("*.md")]
+    # The docs count the specialists of the OS. A startup's own ones are named local-*.md.
+    return {"specialists": {len(agents), len([a for a in agents if not a.startswith("local-")])},
             "hook scripts": {len(registered_hooks())},
             "state pages": {len(list((REPO / "wiki/states").glob("*.md")))}}
 

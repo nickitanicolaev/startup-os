@@ -59,6 +59,12 @@ The agent delegates bounded work to 9 specialists. Each reads its overview when 
 
 Craft skills for smaller questions: [os/craft/skill-loadout.md](os/craft/skill-loadout.md). Connecting Plane, Linear, GitHub or a calendar: [os/environment-guide.md](os/environment-guide.md).
 
+## What runs by itself
+
+Nothing, until you turn it on. [os/scheduled-tasks/](os/scheduled-tasks/README.md) has 7 ready tasks: the morning `/hello`, the nightly close, a weekly health check and others. Ask the agent to set one up.
+
+**Updates.** startup-os improves over time. The `os-sync` task opens a pull request with each release. It never touches your pages, your documents or a file whose name starts with `local-` or `local_`. If you edited an OS file, it stops and asks.
+
 ## Writing
 
 Every answer and document follows the prose floor and length budgets in [AGENTS.md](AGENTS.md): the verdict first, chat in 8 lines, a TL;DR in 40 words. A hook warns when a page runs over. Nothing is blocked.

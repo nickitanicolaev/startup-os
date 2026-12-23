@@ -1,0 +1,13 @@
+{
+  "_note": "Baseline of the weekly port from the source workspace. last_port_sha: the commit of that workspace this repository is up to date with. triggers: sha256 of the prompt of each recurring task there (UTF-8, as list_triggers returns it), keyed by the template it feeds in template/os/scheduled-tasks/. When several tasks share a name, the enabled one counts. os-sync has no source.",
+  "schema_version": 1,
+  "last_port_sha": "cf1f51da176188fc2efb93bd81cf9b0e048dee01",
+  "triggers": {
+    "dev-commit-digest": "11d4bbcf5327399ba088fb4e7c700ec3d2f57bef5e33fc5c57d75f8323c4316a",
+    "due-today": "5c363e7c6b7e00d9e9f735db1d18cc50d32b98e8f413bd0067103273254dc3c3",
+    "hello": "80b179952ce0f92c25b325dcd35a16685eb722d2656807ea5d5933f1ca6d3f16",
+    "monthly-retro": "78b42bb4c6b9b5bb66bd347f75c1c80fbe1be121bc935327ed43fcb4c2e05596",
+    "nightly-goodbye": "7833e77adcd41a685d6b0c9dc0cc5b157f2b1517a57739071a546707973f2d06",
+    "weekly-os-health": "842b826db0c92ef93656335d29404313cf5b9419bde3efa72becc0c992adc225"
+  }
+}

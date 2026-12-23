@@ -5,8 +5,9 @@
 ## Check before you rely on it
 
 - **Non-commercial.** 8 skills come from a collection listed under CC BY-NC-SA 4.0, which does not allow commercial use without the author's permission: `discovery-process`, `finance-based-pricing-advisor`, `jobs-to-be-done`, `prd-development`, `prioritization-advisor`, `problem-framing-canvas`, `roadmap-planning`, `tam-sam-som-calculator`. A company should get permission or delete these folders.
-- **Unconfirmed.** `grill-me`, `marketing-engine` and `onboarding-cro` came without a licence we could confirm. No licence means no permission.
-- **MIT, from an index page.** For two collections we read a page that lists the licence, not the file in the source repository. Confirm it there before you redistribute them.
+- **No licence found.** `marketing-engine`. No licence means no permission: ask its author, or delete the folder.
+- **How to drop one.** Delete its folder and add the folder to `exclude` in `.claude/os.config.json`, for example `".claude/skills/marketing-engine/"`. Otherwise the next update stops and lists the missing files.
+- **MIT, from an index page.** For most of these we read a page that lists the licence, not the file in the source repository. Confirm it there before you redistribute them.
 
 ## Sources
 
@@ -29,7 +30,7 @@
 | `discovery-process` | not recorded | [deanpeters/Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills) | **CC BY-NC-SA 4.0** | [index page](https://www.sourcepulse.org/projects/25380135), not the licence file |
 | `finance-based-pricing-advisor` | not recorded | [deanpeters/Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills) | **CC BY-NC-SA 4.0** | [index page](https://www.sourcepulse.org/projects/25380135), not the licence file |
 | `frontend-design` | not recorded | Anthropic | Apache-2.0 | licence file in the folder |
-| `grill-me` | not recorded | [mattpocock/skills](https://github.com/mattpocock/skills) | unconfirmed | not checked |
+| `grill-me` | not recorded | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | [index page](https://www.typingmind.com/skills/mattpocock-grill-me), not the licence file |
 | `identify-assumptions-existing` | not recorded | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | MIT | index page, not the licence file |
 | `identify-assumptions-new` | not recorded | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | MIT | index page, not the licence file |
 | `interview-script` | not recorded | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | MIT | index page, not the licence file |
@@ -37,13 +38,13 @@
 | `launch-strategy` | 1.1.0 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), inferred from names and style | MIT | index page, not the licence file |
 | `lean-canvas` | not recorded | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | MIT | index page, not the licence file |
 | `linkedin-skills` | commit 4ebc463 | [sergebulaev/linkedin-skills](https://github.com/sergebulaev/linkedin-skills) | MIT | licence file in the folder |
-| `marketing-engine` | not recorded | [copywebltd/marketing-skills](https://github.com/copywebltd/marketing-skills) | unconfirmed | no licence file came with it |
+| `marketing-engine` | not recorded | [copywebltd/marketing-skills](https://github.com/copywebltd/marketing-skills) | **none found** | no licence file came with it, and none on the web |
 | `marketing-ideas` | not recorded | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | MIT | index page, not the licence file |
 | `marketing-psychology` | 1.1.0 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), inferred from names and style | MIT | index page, not the licence file |
 | `metrics-dashboard` | not recorded | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | MIT | index page, not the licence file |
 | `monetization-strategy` | not recorded | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | MIT | index page, not the licence file |
 | `north-star-metric` | not recorded | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | MIT | index page, not the licence file |
-| `onboarding-cro` | not recorded | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | unconfirmed | not checked |
+| `onboarding-cro` | not recorded | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates), also in [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | [index page](https://providerbench.ai/skills/coreyhaines31/onboarding-cro) of the second source, not the licence file |
 | `opportunity-solution-tree` | not recorded | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | MIT | index page, not the licence file |
 | `page-cro` | not recorded | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), inferred from names and style | MIT | index page, not the licence file |
 | `pestle-analysis` | not recorded | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | MIT | index page, not the licence file |

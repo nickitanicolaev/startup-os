@@ -108,6 +108,10 @@ Then:
 - The result is cached for about two days. After an update that adds or removes a hook, save the environment's setup script again with a small change, so that it runs again.
 - **Threads of a project** on claude.ai also skip repository hooks, even with one repository. Check `hooks-live` there too.
 
+## Updates: startup-os next to this repository
+
+The `os-sync` [scheduled task](scheduled-tasks/os-sync.md) needs read access to `startup-os` and both repositories attached. No key and no extra host. Hooks don't load in that session (see above), which is fine: the task writes only what `os_sync.py` tells it to.
+
 ## What the health check says
 
 | Line | Fix |
