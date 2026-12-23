@@ -1,0 +1,51 @@
+# Checks for this workspace. Make the job "checks" a required status check for main.
+# Fails on: unit tests, os_drift --ci (invalid agent model, missing hook script), duplicate or
+#           malformed tasks (on main also a temporary task ID), HIGH findings of lint_wiki --strict
+#           (dead index link, missing pointer path).
+# Warns only: prose_lint on changed files, MEDIUM and LOW wiki findings.
+name: checks
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+
+      - name: Fetch main for the changed-files diff
+        run: git fetch --depth=50 origin main || true
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s .claude/state/scripts/tests
+
+      - name: OS drift (fails only on hard config errors)
+        run: python3 .claude/state/scripts/os_drift.py --ci --max 20
+
+      - name: Task IDs (unique, well formed, final on main)
+        run: |
+          final=""
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then final="--final"; fi
+          python3 .claude/state/scripts/tasks.py check $final
+
+      - name: Prose budgets on changed files (warning only)
+        run: |
+          python3 .claude/state/scripts/prose_lint.py --changed origin/main --max 30 | tee prose.txt
+          { echo "### Prose budgets (warning only)"; echo '```'; cat prose.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Wiki lint (fails on HIGH)
+        run: |
+          rc=0
+          python3 .claude/state/scripts/lint_wiki.py --strict > lint.txt || rc=$?
+          cat lint.txt
+          { echo "### Wiki lint (HIGH fails the build)"; echo '```'; cat lint.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc

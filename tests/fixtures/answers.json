@@ -1,0 +1,6 @@
+{
+  "company": {"name": "Acme Robotics", "persona": "Acme PM"},
+  "founder": {"name": "Ada Example", "email": "ada@example.com", "pronouns": "she/her"},
+  "timezone": "Europe/Dublin",
+  "jurisdiction": "Ireland"
+}

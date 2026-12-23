@@ -1,0 +1,30 @@
+# managed block: startup-os (keep your own lines below the end marker)
+# Python
+__pycache__/
+*.pyc
+
+# Per-session state, rebuilt on every run
+.claude/worktrees/
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+.claude/state/subagent_active.json
+.claude/state/pm_confirmed_raw_write.json
+.claude/state/last_digest.json
+.claude/state/hooks_heartbeat.json
+.claude/state/jev_router_off
+.claude/state/jev-router/log/*.lock
+
+# Office, editor and system files
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+.obsidian/
+.trash/
+*.swp
+*.tmp
+*.bak
+*~
+# end managed block

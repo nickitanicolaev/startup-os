@@ -1,0 +1,23 @@
+# Checks for startup-os. The tests scaffold a throwaway startup and run every check in it.
+name: checks
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Identifier scan
+        run: python3 scan_identifiers.py
+
+      - name: Unit tests
+        run: python3 -m unittest discover -v

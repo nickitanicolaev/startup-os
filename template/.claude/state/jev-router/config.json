@@ -1,0 +1,116 @@
+{
+  "_comment": "Tunables for .claude/hooks/jev_router.py (Jev picks model + effort for every Agent launch). The on/off switch is router.enabled in .claude/os.config.json. Review thresholds with context_budget.py after two weeks of use.",
+  "version": 1,
+  "enabled": true,
+  "mode": "live",
+  "jev": {
+    "url": "https://api.typesafe.ai/v1/systemone",
+    "model": "jev-1.14.0",
+    "socket_timeout_s": 2.5,
+    "total_deadline_s": 4.0,
+    "user_agent": "jev-router/1.0",
+    "max_calls_per_session": 60,
+    "breaker_hard_failures": 2,
+    "breaker_soft_consecutive": 3
+  },
+  "privacy": {
+    "routing_max_chars": 300,
+    "description_max_chars": 80,
+    "entity_dirs": [
+      "wiki/entities/people",
+      "wiki/entities/companies",
+      "wiki/entities/vendors"
+    ],
+    "extra_scrub_terms": [],
+    "generic_words": [
+      "studio",
+      "labs",
+      "digital",
+      "craft",
+      "communication",
+      "communications",
+      "b2b",
+      "the",
+      "and",
+      "marketing",
+      "specialist",
+      "company",
+      "tech"
+    ]
+  },
+  "fable": {
+    "enabled": true,
+    "max_per_session": 2,
+    "min_difficulty": 3.5,
+    "min_confidence": 0.75,
+    "min_enough_info": 0.8,
+    "require_routing_line": true,
+    "allow_nested": false,
+    "exclude_agents": [
+      "Explore",
+      "claude-code-guide",
+      "statusline-setup"
+    ]
+  },
+  "thresholds": {
+    "info_min": 0.5,
+    "protect_min": 0.25,
+    "sonnet": {
+      "max_difficulty": 1.5,
+      "min_info": 0.7,
+      "_note": "Sonnet needs declared stakes 'low' in the ROUTING line, difficulty <= max_difficulty, enough_info >= min_info and no protection Noul >= protect_min. Declared 'high' stakes floor the effort like protected work."
+    },
+    "effort_min_conf": 0.5,
+    "effort_bands": [
+      0.75,
+      1.75,
+      2.75,
+      3.5
+    ],
+    "max_effort_min_conf": 0.75,
+    "max_effort_min_difficulty": 3.5,
+    "protect_effort_floor": "high",
+    "effort_ceiling": "xhigh",
+    "builtin_effort_ceiling": "high",
+    "fable_effort": [
+      "high",
+      "xhigh"
+    ]
+  },
+  "parent_model_assumed": "opus",
+  "agents": {
+    "general-purpose": {
+      "default_model": "inherit",
+      "source": "documented"
+    },
+    "Plan": {
+      "default_model": "inherit",
+      "source": "documented"
+    },
+    "Explore": {
+      "default_model": "inherit",
+      "source": "documented",
+      "policy": "pin",
+      "pin_model": "sonnet",
+      "_pin": "Explore runs on Sonnet. The main agent also passes model \"sonnet\" (plan mode skips this hook)."
+    },
+    "claude-code-guide": {
+      "default_model": "haiku",
+      "source": "assumed",
+      "policy": "observe"
+    },
+    "statusline-setup": {
+      "default_model": "sonnet",
+      "source": "assumed",
+      "policy": "observe"
+    }
+  },
+  "post": {
+    "sonnet_redo_hint": true
+  },
+  "log": {
+    "enabled": true,
+    "dir": ".claude/state/jev-router/log",
+    "_note": "Rows are always written (they feed the Fable cap, call cap and breaker); \"enabled\" is kept for compatibility only."
+  }
+}

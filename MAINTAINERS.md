@@ -1,0 +1,44 @@
+# Maintaining startup-os
+
+`template/` is the product: exactly what lands in a startup's repository. Everything else in this repository is for maintainers. A session that maintains startup-os does not follow the persona, rituals or guards inside `template/`.
+
+## Rules
+
+1. **No company data.** Every company value is read from `.claude/os.config.json` at runtime. Examples and tests use the company Acme Robotics and the founder Ada Example (`ada@example.com`).
+2. **Every file under `template/` is in `os-manifest.json` exactly once.**
+   - `os`: synced and overwritten by updates
+   - `merge`: `.claude/settings.json`, joined key by key
+   - `seed`: created once, then owned by the startup
+3. **Placeholders only in seed files.** `scaffold.py` fills three: company, founder and date. An `os` file never holds two opening braces in a row, not even in an f-string or a workflow expression.
+4. **The standard library only.** Scripts and hooks run on Python 3.9 without an install.
+5. **Hooks find the repository from their own path**, never from the working directory or `CLAUDE_PROJECT_DIR`, and fail open when the config is missing.
+6. **OS docs carry no dated history.** They state the rule and its reason.
+
+## Checks
+
+| Command | What it proves |
+|---|---|
+| `python3 -m unittest discover` | The manifest, the scanner and the scaffold work. It scaffolds a throwaway startup and runs every check inside it, the startup's own tests included. Takes about 45 seconds. |
+| `python3 scan_identifiers.py` | No email outside example.com, UUID, home path, leftover placeholder or binary file |
+
+CI runs both. Never weaken a check, skip a test or mark one as expected to fail.
+
+The identifier scan knows no company names. When you port a change from a company's workspace, also scan contents, paths, commit messages, the branch name and the pull request text against that company's private list of names. The list never enters this repository. Report a hit by file and line, never by its text.
+
+## Common changes
+
+- **Add a file to the template:** add it to one class in `os-manifest.json`.
+- **Add a hook:** put it in `template/.claude/hooks/`, register it in `template/.claude/settings.json` by its `$CLAUDE_PROJECT_DIR` path, and test it from the working directory `/tmp` in `test_guards.py`.
+- **Add a config key:** add it to `DEFAULTS` in `os_config.py` and to the seed `template/.claude/os.config.json`, and check it in `problems()`.
+- **Add a tracker backend:** implement the operations of `tracker.py`. Skills and scripts call only that command.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `scaffold.py` | Writes `template/` into a new repository |
+| `scan_identifiers.py` | The identifier scan |
+| `os-manifest.json` | File classes, managed blocks, and `source_map`: which path group of the source workspace each part comes from |
+| `BUILD-STATUS.md` | What each build phase delivered, with its check results |
+| `CHANGELOG.md` | What changed for a startup that uses this |
+| `tests/` | Tests of this repository. Tests of the template live in `template/.claude/state/scripts/tests/`. |
