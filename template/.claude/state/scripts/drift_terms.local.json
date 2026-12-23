@@ -1,0 +1,7 @@
+{
+  "_note": "Yours. os_drift.py joins these lists with drift_terms.json. Example of a retired term: {\"term\": \"Old Product Name\", \"why\": \"renamed\", \"allow\": [\"wiki/overviews/brand.md\"]}",
+  "live_docs": [],
+  "retired": [],
+  "ignore_paths": [],
+  "planned_outputs": []
+}

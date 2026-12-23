@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "company": {"name": "{{company}}", "persona": "{{company}} PM"},
+  "founder": {"name": "{{founder}}", "email": "", "pronouns": "they/them"},
+  "timezone": "UTC",
+  "languages": {"default": "en", "second": null},
+  "jurisdiction": "",
+  "protected_people": [],
+  "dev_repo": null,
+  "tracker": {
+    "backend": "inhouse",
+    "prefixes": ["PM", "DES", "SMM", "SALES", "LEG", "REL", "FIN", "IR", "BRAND", "MKT", "OPS", "ENG"],
+    "status_map": {}
+  },
+  "ceremony": {"calendar": false, "calendar_id": null},
+  "router": {"enabled": false},
+  "goodbye": {"auto_merge": false},
+  "exclude": []
+}

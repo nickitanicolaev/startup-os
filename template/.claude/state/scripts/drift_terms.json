@@ -1,0 +1,69 @@
+{
+  "_note": "Synced from startup-os. Read by os_drift.py. live_docs = files that instruct agents or people today (paths, globs). retired = terms that must not appear in live_docs. Put your own terms in drift_terms.local.json: this file is overwritten by updates. planned_outputs = files a brief tells a specialist to create; they may not exist yet.",
+  "live_docs": [
+    "CLAUDE.md",
+    "AGENTS.md",
+    "INSTRUCTIONS.md",
+    "README.md",
+    "HOW-TO-USE.md",
+    "wiki/AGENTS.md",
+    "wiki/CLAUDE.md",
+    "wiki/README.md",
+    "wiki/*/README.md",
+    "raw/README.md",
+    "tasks/README.md",
+    "work/README.md",
+    "work/*/README.md",
+    ".claude/state/sessions/README.md",
+    ".claude/state/memory/MEMORY.md",
+    ".claude/agents/*.md",
+    ".claude/skills/{hello,goodbye,ingest,query,lint,register,validate,consumed,kill,supersede,task,handoff,orchestrate,pm-gate}/*.md",
+    "os/*.md",
+    "wiki/overviews/*.md"
+  ],
+  "retired": [
+    {
+      "term": "settings\\.local\\.json",
+      "why": "hooks live in .claude/settings.json; settings.local.json is per machine and gitignored"
+    },
+    {
+      "term": "/home/[a-z]+/|C:[/]Users/",
+      "why": "machine-specific absolute path; use git rev-parse --show-toplevel"
+    }
+  ],
+  "ignore_paths": [
+    ".claude/state/subagent_active.json",
+    ".claude/state/pm_confirmed_raw_write.json",
+    ".claude/state/last_digest.json",
+    ".claude/state/jev_router_off",
+    ".claude/state/hooks_heartbeat.json",
+    ".claude/state/tracker-intents/",
+    ".claude/worktrees/",
+    "archive/"
+  ],
+  "history_words": [
+    "historic",
+    "history",
+    "retired",
+    "archived",
+    "superseded",
+    "formerly",
+    "replaced",
+    "deleted",
+    "don't recreate",
+    "- **20"
+  ],
+  "planned_outputs": [
+    "work/relations/reference/data-room-index.md",
+    "work/relations/reference/pitch-narrative.md",
+    "work/relations/reference/ir-cadence.md",
+    "work/sales/reference/icp.md",
+    "work/sales/reference/discovery-script.md",
+    "work/sales/reference/demo-choreography.md",
+    "work/sales/reference/objection-library.md",
+    "work/sales/reference/pricing-tiers.md",
+    "work/sales/reference/outbound-sequences.md",
+    "work/sales/reference/proposal-template.md",
+    "work/sales/reference/pilot-mechanics.md"
+  ]
+}

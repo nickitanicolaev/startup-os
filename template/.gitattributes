@@ -1,0 +1,10 @@
+# managed block: startup-os (keep your own lines below the end marker)
+# Two chats that work at the same time both append to these files. /goodbye folds the chats
+# together, so git keeps the lines of both sides.
+wiki/log.md merge=union
+wiki/index.md merge=union
+.claude/state/memory/MEMORY.md merge=union
+# State pages are rebuilt by /hello, so the folding chat's own copy wins.
+# goodbye_collect.py defines the keepours driver for its merges.
+wiki/states/*.md merge=keepours
+# end managed block
