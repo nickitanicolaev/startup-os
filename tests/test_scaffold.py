@@ -117,6 +117,11 @@ class TestScaffoldedWorkspace(Throwaway):
     def test_ignored_files_stay_out_of_git(self):
         self.assertEqual("", git(self.repo, "status", "--porcelain", "--untracked-files=all"))
 
+    def test_keys_are_ignored_and_the_example_is_not(self):
+        names = [".env", ".env.local", "app/.env", "key.pem", "credentials.json", ".env.example"]
+        p = run(["git", "check-ignore", *names], self.repo)
+        self.assertEqual(names[:-1], p.stdout.split())
+
 
 class TestGuardsFromAnotherFolder(Throwaway):
     """Each guard hook, started the way settings.json starts it, with cwd /tmp."""

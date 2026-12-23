@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.1
+
+- Git now ignores `.env` files, `.pem` keys and `credentials.json`, so a key saved in the workspace is not committed by accident. `.env.example` stays allowed.
+
 ## v0.1.0
 
 - Workspace skeleton: `raw/`, `work/`, `wiki/` and `tasks/`, with 7 state pages, 10 domain overviews, an index, a log and 15 page templates

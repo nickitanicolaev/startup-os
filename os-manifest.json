@@ -1,7 +1,7 @@
 {
   "_note": "Every tracked file under template/, once. os = synced and overwritten. merge = joined key by key. seed = created once, then owned by the startup. source_map: path groups of the workspace this OS is extracted from (git pathspecs) to paths under template/; null = left out on purpose.",
   "schema_version": 1,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "managed_blocks": [
     ".gitattributes",
     ".gitignore"
