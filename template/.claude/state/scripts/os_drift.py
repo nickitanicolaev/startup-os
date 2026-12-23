@@ -31,7 +31,7 @@ import os_config  # noqa: E402
 
 REPO = Path(os.environ.get("OS_REPO") or Path(__file__).resolve().parents[3])
 HERE = Path(__file__).resolve().parent
-TOP_DIRS = ("wiki/", "work/", "raw/", ".claude/", "archive/", "tasks/")
+TOP_DIRS = ("wiki/", "work/", "raw/", ".claude/", "archive/", "tasks/", "os/")
 PLACEHOLDER = re.compile(r"[<>{}*?$]|YYYY|NNN|\.\.\.|…|<slug>|\bslug\b|\bX+\b")
 BACKTICK = re.compile(r"`([^`\s]+)`")
 MDLINK = re.compile(r"\]\(([^)\s#]+)(?:#[^)]*)?\)")

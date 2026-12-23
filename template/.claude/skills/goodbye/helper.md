@@ -69,7 +69,7 @@ In order. None: `skipped (no changes)`.
 
 ## Step 4: Tasks
 
-Commands start with `python3 "ROOT/.claude/state/scripts/tracker.py"`. Success is a line `TRACKER: ok <ID>`. Anything else is `FAILED (<exact text>)`; go on with the next item.
+Commands start with `python3 "ROOT/.claude/state/scripts/tracker.py"`. Success is a line `TRACKER: ok <ID>`. A line `TRACKER: agent-call` (Linear, GitHub) is not a failure: don't make the call, report `pending <intent ID>`. Anything else is `FAILED (<exact text>)`; go on with the next item.
 
 1. Each item of `tasks[]`:
    - `create`: `create --title … --prefix … --description …`, plus `--owner`, `--due`, `--priority` and `--link` when given
@@ -77,7 +77,7 @@ Commands start with `python3 "ROOT/.claude/state/scripts/tracker.py"`. Success i
    - `set-due`: `set-due <id> <date>`
    - `cancel`: `cancel <id> --reason …`
 2. **Unfinished cancels:** `grep -rn "^task_retire_pending:" "ROOT/wiki/pointers/"`. For each, `cancel <ID> --reason "document retired"`. On `ok`, remove that line from the pointer. Otherwise leave it.
-3. `view --write` rebuilds the task table.
+3. `view --write` rebuilds the task table. Skip it when an item is `pending`: the main thread does it.
 4. Report each new ID. It has `-new-` in it; the main thread numbers it later.
 
 Nothing to do: `skipped (no task changes)`.

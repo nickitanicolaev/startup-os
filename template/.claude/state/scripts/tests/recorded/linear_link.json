@@ -1,0 +1,47 @@
+[
+ {
+  "tool": "get_issue",
+  "arguments": {
+   "id": "ACME-12"
+  },
+  "result": {
+   "id": "ACME-12",
+   "title": "Pilot terms",
+   "description": "- Owner: Ada\n- Prefix: SALES\n\nAgree the pilot.",
+   "status": "In Progress",
+   "statusType": "started",
+   "priority": {
+    "value": 2,
+    "name": "High"
+   },
+   "dueDate": "2031-02-01",
+   "labels": [],
+   "createdAt": "2031-01-02T09:00:00.000Z",
+   "updatedAt": "2031-01-03T09:00:00.000Z",
+   "url": "https://linear.app/acme/issue/ACME-12"
+  }
+ },
+ {
+  "tool": "save_issue",
+  "arguments": {
+   "id": "ACME-12",
+   "description": "- Key: `doc:pilot-terms`\n- Owner: Ada\n- Prefix: SALES\n\nAgree the pilot."
+  },
+  "result": {
+   "id": "ACME-12",
+   "title": "Pilot terms",
+   "description": "- Key: `doc:pilot-terms`\n- Owner: Ada\n- Prefix: SALES\n- Link: `work/sales/deliverables/pilot-terms.md`\n\nAgree the pilot.",
+   "status": "In Progress",
+   "statusType": "started",
+   "priority": {
+    "value": 2,
+    "name": "High"
+   },
+   "dueDate": "2031-02-01",
+   "labels": [],
+   "createdAt": "2031-01-02T09:00:00.000Z",
+   "updatedAt": "2031-01-03T09:00:00.000Z",
+   "url": "https://linear.app/acme/issue/ACME-12"
+  }
+ }
+]

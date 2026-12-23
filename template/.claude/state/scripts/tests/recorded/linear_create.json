@@ -1,0 +1,36 @@
+[
+ {
+  "tool": "list_issues",
+  "arguments": {
+   "team": "Acme",
+   "query": "doc:pilot-terms"
+  },
+  "result": {
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"issues\": [{\"id\": \"ACME-3\", \"title\": \"Pilot terms\", \"description\": \"Mentions doc:pilot-terms-old only\", \"status\": \"In Progress\", \"statusType\": \"started\", \"priority\": {\"value\": 2, \"name\": \"High\"}, \"dueDate\": \"2031-02-01\", \"labels\": [], \"createdAt\": \"2031-01-02T09:00:00.000Z\", \"updatedAt\": \"2031-01-03T09:00:00.000Z\", \"url\": \"https://linear.app/acme/issue/ACME-3\"}], \"hasNextPage\": false}"
+    }
+   ]
+  }
+ },
+ {
+  "tool": "save_issue",
+  "arguments": {
+   "team": "Acme",
+   "title": "Pilot terms",
+   "state": "In Progress",
+   "priority": 2,
+   "dueDate": "2031-02-01",
+   "description": "- Key: `doc:pilot-terms`\n- Owner: Ada\n- Prefix: SALES\n- Link: `work/sales/deliverables/pilot-terms.md`\n\nAgree the pilot."
+  },
+  "result": {
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"id\": \"ACME-12\", \"title\": \"Pilot terms\", \"description\": \"- Key: `doc:pilot-terms`\\n- Owner: Ada\\n- Prefix: SALES\\n- Link: `work/sales/deliverables/pilot-terms.md`\\n\\nAgree the pilot.\", \"status\": \"In Progress\", \"statusType\": \"started\", \"priority\": {\"value\": 2, \"name\": \"High\"}, \"dueDate\": \"2031-02-01\", \"labels\": [], \"createdAt\": \"2031-01-02T09:00:00.000Z\", \"updatedAt\": \"2031-01-03T09:00:00.000Z\", \"url\": \"https://linear.app/acme/issue/ACME-12\"}"
+    }
+   ]
+  }
+ }
+]

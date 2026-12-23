@@ -16,6 +16,8 @@ tags: [overview, marketing]
 ## Active state
 
 - **Audience**: [unconfirmed] not set yet
+- **Market ladder**: [unconfirmed] not set yet
+- **Languages**: [unconfirmed] not set yet
 - **Channels**: [unconfirmed] not set yet
 - **Content pillars**: [unconfirmed] not set yet
 - **Website**: [unconfirmed] not set yet

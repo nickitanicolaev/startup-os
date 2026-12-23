@@ -13,6 +13,7 @@ __pycache__/
 .claude/state/hooks_heartbeat.json
 .claude/state/jev_router_off
 .claude/state/jev-router/log/*.lock
+.claude/state/tracker-intents/r-*.json
 
 # Office, editor and system files
 ~$*

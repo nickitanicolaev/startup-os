@@ -1,0 +1,40 @@
+[
+ {
+  "tool": "search_issues",
+  "arguments": {
+   "query": "repo:acme-robotics/ops is:issue in:body \"doc:pilot-terms\""
+  },
+  "result": {
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"total_count\": 0, \"items\": []}"
+    }
+   ]
+  }
+ },
+ {
+  "tool": "issue_write",
+  "arguments": {
+   "owner": "acme-robotics",
+   "repo": "ops",
+   "method": "create",
+   "title": "Pilot terms",
+   "labels": [
+    "prefix:SALES",
+    "priority:high",
+    "due:2031-02-01",
+    "status:in-progress"
+   ],
+   "body": "- Key: `doc:pilot-terms`\n- Owner: Ada\n- Link: `work/sales/deliverables/pilot-terms.md`\n\nAgree the pilot.\n\n<!-- due: 2031-02-01 -->"
+  },
+  "result": {
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"id\": \"900\", \"url\": \"https://github.com/acme-robotics/ops/issues/12\"}"
+    }
+   ]
+  }
+ }
+]

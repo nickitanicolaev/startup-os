@@ -25,6 +25,7 @@ cd "$(git rev-parse --show-toplevel)" && python3 .claude/state/scripts/tracker.p
 ```
 
 - `tracker.py view --write` rebuilds the task table from the tracker. If it fails, say so in the status: the table is from the last session.
+- With Linear or GitHub it prints `TRACKER: agent-call` instead. Make the call and confirm it as `/task` describes, before Step 1. Then sweep `tracker.py pending`.
 - `hello_digest.py` prints the digest: state-page freshness, pending decisions with their flags, active signals, commitments, task ages, recent commits in the dev repo (`off` when there is none), the lint counter, the session trend, and whether the weekly founder-attention refresh is due. Its only network action is a `git fetch` on the dev repo.
 - `health_check.py` prints one line per dependency and ends `OS: OK` or `OS: DEGRADED (...)`. That is the last line of your status. Never skip a `✖` silently: name it and offer the fix.
 

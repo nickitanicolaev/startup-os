@@ -145,7 +145,7 @@ The one rule: **from outside, `/ingest`. Written by us, author it in `work/`, re
 
 ### Specialists
 
-Each specialist reads `wiki/overviews/<domain>.md` as its **only** state when it starts. If the overview is missing or malformed, it says so and stops. Update the overview, and the next launch picks it up. No agent file changes.
+Each specialist reads `wiki/overviews/<domain>.md` as its state when it starts, and the other overviews its brief names. If the overview is missing or malformed, it says so and stops. Update the overview, and the next launch picks it up. No agent file changes.
 
 ---
 

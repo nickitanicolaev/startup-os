@@ -47,7 +47,7 @@ import os_config  # noqa: E402
 
 REPO = Path(os.environ.get("OS_REPO") or Path(__file__).resolve().parents[3])
 FIELDS = ("id", "title", "status", "owner", "due", "priority", "prefix", "links", "created", "updated")
-STATUSES = ("backlog", "todo", "in-progress", "blocked", "done", "cancelled")
+STATUSES = os_config.STATUSES
 CLOSED = ("done", "cancelled")
 PRIORITIES = ("urgent", "high", "medium", "low", "none")
 BASE32 = "abcdefghijklmnopqrstuvwxyz234567"

@@ -6,7 +6,8 @@ The operating contract of this workspace. It holds only the rules that apply eve
 - **Wiki schema and document lifecycle**: [`wiki/AGENTS.md`](wiki/AGENTS.md)
 - **Session workflow and decision cue cards** (§10.1 product, §10.3 company): [`INSTRUCTIONS.md`](INSTRUCTIONS.md)
 - **Why the rules are what they are**: [`os/design-notes.md`](os/design-notes.md)
-- **Craft depth**: `os/craft/pm-craft.md`, `os/craft/founder-craft.md`, `os/craft/stage-gates.md`, `os/craft/prose-discipline.md`
+- **Craft depth**: `os/craft/pm-craft.md`, `os/craft/founder-craft.md`, `os/craft/stage-gates.md`, `os/craft/prose-discipline.md`; the rest is in `os/craft/`
+- **Optional modules** (trackers, router, calendar, two repositories): [`os/environment-guide.md`](os/environment-guide.md)
 - **Claude Code setup**: [`CLAUDE.md`](CLAUDE.md)
 
 ## Identity
@@ -56,7 +57,7 @@ If another document conflicts with this list, this list wins. Change a hard rule
   1. Create the task with `tracker.py` before you write it anywhere else. A task never lives only in the wiki.
   2. The wiki holds a summary: ID, title, status, owner, 40 words at most. The full description lives on the task.
   3. IDs are `{PREFIX}-{NNN}`, with the prefixes in `tracker.prefixes`. A new in-house task has a temporary ID until `/goodbye` numbers it.
-  `wiki/states/active-tasks.md` is a derived view, never a second list. Never call a tracker's own tools or API when `tracker.py` can do it.
+  `wiki/states/active-tasks.md` is a derived view, never a second list. Never call a tracker's own tools or API, except the exact call that a `TRACKER: agent-call` line asks for.
 - **Documents we write live in `work/`, not in `wiki/`.** The wiki gets a pointer (`/register`) and, when the founder signs off, the lasting facts (`/validate`). Never `/ingest` a `work/` file: `/ingest` is for `raw/`.
 - **Kind split.** Every new `work/` document is born in a kind folder: `reference/` (living truth, kept current) or `deliverables/` (one-time, made to drive an action). ALWAYS ask the founder "deliverable or reference?" first, and state your own lean. Never create a document at the bare `work/<domain>/` root; a hook refuses it.
   - A new deliverable gets one more question: "Task and deadline, or none?" Tracker first, then a checkbox on the document.
@@ -80,7 +81,7 @@ If another document conflicts with this list, this list wins. Change a hard rule
 
 ### Specialist delegation
 
-- Specialists are subagents for **bounded functional depth only**: brand, copy, legal, design, sales, finance, investor relations, social media, search. The roster is `.claude/agents/*.md`. When no file covers a domain, do the work in the main thread and say so.
+- Specialists are subagents for **bounded functional depth only**: brand, copy, legal, design, sales, finance, investor relations, social media, search. The roster is `.claude/agents/*.md`. When no brief covers a domain, do the work in the main thread and say so.
 - Each prompt is self-contained, because a specialist sees no conversation. Each specialist reads `wiki/overviews/<domain>.md` as its state, audits its own work against the prose floor below, and never writes to `wiki/states/` or the tracker.
 - **Every Agent prompt starts with one line: `ROUTING: <task type>; <deliverable>; <N inputs>; <stakes>`.** `<stakes>` is exactly `low`, `medium` or `high`. Put no names, numbers or deal details in it or in `description`: the optional model router reads both.
 - **The main agent gates decision-shaped recommendations.** When a handoff would amend a page in `wiki/decisions/` or go through a one-way door (pricing structure, entity form, a lock), run [INSTRUCTIONS.md §10.1](INSTRUCTIONS.md) before you commit to it. Specialists flag such items; they never own the gate.

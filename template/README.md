@@ -8,7 +8,7 @@ The founder workspace of {{company}}: decisions, documents, tasks and what the c
 | [`work/`](work/README.md) | Documents we write: briefs, scopes, memos, plans |
 | [`wiki/`](wiki/README.md) | What we know, one page per person, decision, signal or concept |
 | [`tasks/`](tasks/README.md) | One file per task |
-| [`os/`](os/design-notes.md) | Why the system works the way it does |
+| [`os/`](os/design-notes.md) | Why the system works the way it does, craft guides, setup of optional modules |
 | `.claude/` | The operating system: skills, scripts, hooks, settings |
 
 ## Daily use

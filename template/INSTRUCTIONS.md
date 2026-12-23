@@ -207,7 +207,7 @@ Company-level bets from specialists (fundraise narrative, partnership terms) may
 2. Wiki primitives (`/ingest`, `/query`, `/lint`)
 3. The §10.1 cue card before any decision document
 4. A specialist, for domain depth
-5. A single craft skill, for a PM task too small for a specialist
+5. A single craft skill, for a PM task too small for a specialist: `os/craft/skill-loadout.md`
 
 **Guards**:
 - **Don't reach for strategic-analysis frameworks (SWOT, PESTLE, Five Forces, Ansoff) routinely.** They are calibrated for large organizations.

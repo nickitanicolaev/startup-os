@@ -1,0 +1,15 @@
+[
+ {
+  "tool": "add_issue_comment",
+  "arguments": {
+   "owner": "acme-robotics",
+   "repo": "ops",
+   "issue_number": 12,
+   "body": "Linked: `work/sales/reference/icp.md`"
+  },
+  "result": {
+   "id": "2",
+   "url": "https://github.com/acme-robotics/ops/issues/12#issuecomment-2"
+  }
+ }
+]

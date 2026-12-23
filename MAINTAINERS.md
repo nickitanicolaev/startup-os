@@ -32,7 +32,9 @@ The identifier scan knows no company names. When you port a change from a compan
 - **Add or change a skill:** `tests/test_docs.py` checks its name, its links, and that every script and option it cites exists. Skills reach tasks only through `tracker.py`. Never write an example that looks like a real temporary task ID: `tasks.py check --final` would fail on it.
 - **Change a contract doc:** keep the section numbers. Scripts, hooks and skills cite them.
 - **Add a config key:** add it to `DEFAULTS` in `os_config.py` and to the seed `template/.claude/os.config.json`, and check it in `problems()`.
-- **Add a tracker backend:** implement the operations of `tracker.py`. Skills and scripts call only that command.
+- **Change a specialist:** `tests/test_docs.py` checks the 13 sections, the frontmatter and the overviews it reads. Company facts never go into a brief. They come from the overviews.
+- **Add a copied skill:** read it in full, keep its licence file, and add a row to `template/os/vendored-skills.md`. A test fails without one. Don't add a skill whose licence forbids commercial use, or has none, without the founder's decision.
+- **Add a tracker backend:** implement the operations of `tracker.py` in `tracker_remote.py`, with its settings in `TRACKER_BLOCK` and a default status map. Skills and scripts call only `tracker.py`. A backend that works through a connector is a generator that yields `(tool, arguments)`. Its test replays samples from `tests/recorded/`, and no test touches the network.
 
 ## Files
 
